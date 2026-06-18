@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+opencv-python
+mediapipe==0.10.21
+numpy==1.24.3
+python-dotenv

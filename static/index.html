@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Drowsiness Monitor</title>
+
+  <!-- Syne for headings, DM Sans for body text, JetBrains Mono for the EAR number -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Page header: small label + title -->
+  <header class="page-header">
+    <span class="eyebrow">Computer Vision.</span>
+    <h1>Driver Drowsiness Monitor</h1>
+  </header>
+
+  <!-- Main dashboard: video feed on the left, live status on the right -->
+  <main class="dashboard">
+
+    <section class="video-panel">
+      <img id="video-feed" src="/video_feed" alt="Live webcam feed with drowsiness overlay">
+    </section>
+
+    <aside class="status-panel">
+      <div class="status-card">
+        <span class="status-label">Status</span>
+        <span id="status-value" class="status-value awake">Awake</span>
+      </div>
+
+      <div class="status-card">
+        <span class="status-label">Eye Aspect Ratio</span>
+        <span id="ear-value" class="ear-value">0.000</span>
+      </div>
+
+      <div class="status-card info-card">
+        <span class="status-label">How it works</span>
+        <p>Mediapipe tracks your eyes 20-30 times a second. If they stay closed for about 1.5 seconds, you'll see a warning here and hear an alarm.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Full-screen warning banner, hidden until script.js shows it -->
+  <div id="alert-banner" class="alert-banner hidden">
+    <p class="alert-text">Wake up! Eyes closed too long.</p>
+  </div>
+
+  <!-- The alarm sound itself, not visible on the page -->
+  <audio id="alarm-sound" src="/static/alarm.mp3" preload="auto"></audio>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

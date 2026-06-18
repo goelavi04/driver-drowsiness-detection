@@ -1,0 +1,170 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #F7F3EC;            /* warm off-white page background */
+  --card-bg: #FFFFFF;       /* card background, slightly lighter than page */
+  --border: #E4DDD1;        /* hairline borders */
+  --text-primary: #2B2622;  /* dark warm charcoal */
+  --text-muted: #8A8076;    /* secondary/label text */
+  --accent: #C5602A;        /* burnt orange, used for normal branding/accents */
+  --alert-red: #B3261E;     /* reserved only for the drowsy/alarm state */
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: 32px;
+}
+
+/* ---------- Header ---------- */
+.page-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Dashboard layout ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  max-width: 1200px;
+}
+
+/* ---------- Video panel ---------- */
+.video-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-panel img {
+  width: 100%;
+  display: block;
+}
+
+/* ---------- Status panel ---------- */
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.status-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.status-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.status-value.awake {
+  color: var(--accent);
+}
+
+.status-value.drowsy {
+  color: var(--alert-red);
+}
+
+.status-value.no-face {
+  color: var(--text-muted);
+}
+
+.ear-value {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.info-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Alert banner ---------- */
+.alert-banner {
+  position: fixed;
+  inset: 0;
+  background: var(--alert-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: pulse 1s infinite;
+}
+
+.alert-banner.hidden {
+  display: none;
+}
+
+.alert-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 56px;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .alert-text {
+    font-size: 32px;
+    padding: 0 24px;
+  }
+}
