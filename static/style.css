@@ -69,7 +69,11 @@ body {
   justify-content: center;
 }
 
-.video-panel img {
+#webcam {
+  display: none;
+}
+
+.video-panel canvas {
   width: 100%;
   display: block;
 }
